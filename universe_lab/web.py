@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import math
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -47,9 +48,12 @@ class UniverseLabHandler(BaseHTTPRequestHandler):
             if len(values) != 1:
                 raise ValueError(f"{name} must be provided once")
             try:
-                return float(values[0])
+                parsed = float(values[0])
             except ValueError as error:
                 raise ValueError(f"{name} must be a number") from error
+            if not math.isfinite(parsed):
+                raise ValueError(f"{name} must be a finite number")
+            return parsed
 
         if path == "/api/chaos":
             steps = number("steps", 40)

@@ -19,15 +19,53 @@ def test_memory_store_round_trip(tmp_path):
     assert store.search("calm AI system", limit=5)[0]["text"] == stored["text"]
 
 
-def test_engine_creates_plan():
+def test_memory_store_search_empty_query_respects_memory_type(tmp_path):
+    store = MemoryStore(tmp_path / "memory.json")
+    store.add("General observation", memory_type="note")
+    goal = store.add("Build verified evidence graphs", memory_type="goal")
+
+    results = store.search("", memory_type="goal", limit=5)
+
+    assert [item["id"] for item in results] == [goal["id"]]
+
+
+def test_memory_store_rejects_non_finite_importance(tmp_path):
+    import pytest
+
+    store = MemoryStore(tmp_path / "memory.json")
+    with pytest.raises(ValueError, match="finite"):
+        store.add("Invalid importance", importance=float("nan"))
+
+
+def test_engine_creates_plan(tmp_path):
     from mindforge.engine import MindForge
 
-    engine = MindForge(memory_path=Path("/tmp/mindforge_test_memory.json"))
+    engine = MindForge(memory_path=tmp_path / "memory.json")
     plan = engine.plan("Build a personal AI operating system for research and execution")
 
     assert plan["objective"].startswith("Build a personal AI operating system")
     assert len(plan["steps"]) >= 4
     assert plan["status"] == "ready"
+
+
+def test_engine_ask_numbers_next_actions_sequentially(tmp_path):
+    from mindforge.engine import MindForge
+
+    engine = MindForge(memory_path=tmp_path / "memory.json")
+    response = engine.ask("How do I design a Python research project?")
+    actions_section = response.split("Next actions\n", maxsplit=1)[1]
+    lines = actions_section.splitlines()
+
+    assert [line.split(". ", maxsplit=1)[0] for line in lines] == [str(i) for i in range(1, len(lines) + 1)]
+
+
+def test_cli_rejects_whitespace_only_text(tmp_path, monkeypatch):
+    import pytest
+    from mindforge import cli
+
+    monkeypatch.setattr("sys.argv", ["mindforge", "ask", "   ", "--memory-file", str(tmp_path / "memory.json")])
+    with pytest.raises(SystemExit, match="Ask requires a question"):
+        cli.main()
 
 
 def test_pendulum_experiment_shows_small_angle_model_error():
@@ -110,6 +148,14 @@ def test_local_web_interface_serves_page_and_validates_api_inputs():
             assert "must be a number" in json.loads(error.read())["error"]
         else:
             raise AssertionError("Invalid API input should return HTTP 400")
+
+        try:
+            urlopen(f"{base_url}/api/orbits?radius_factor=nan")
+        except HTTPError as error:
+            assert error.code == 400
+            assert "finite number" in json.loads(error.read())["error"]
+        else:
+            raise AssertionError("Non-finite API input should return HTTP 400")
     finally:
         server.shutdown()
         server.server_close()

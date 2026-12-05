@@ -28,26 +28,26 @@ def main() -> None:
     engine = MindForge(memory_path=Path(args.memory_file).expanduser())
 
     if args.command == "remember":
-        if not args.text:
+        if not args.text or not args.text.strip():
             raise SystemExit("Remember requires text to store.")
         memory = engine.remember(args.text, title="Memory", tags=["insight", "personal"], source="cli")
         print(json.dumps({"stored": True, "memory": memory}, indent=2))
         return
 
     if args.command == "ask":
-        if not args.text:
+        if not args.text or not args.text.strip():
             raise SystemExit("Ask requires a question.")
         print(engine.ask(args.text))
         return
 
     if args.command == "plan":
-        if not args.text:
+        if not args.text or not args.text.strip():
             raise SystemExit("Plan requires an objective.")
         print(json.dumps(engine.plan(args.text), indent=2))
         return
 
     if args.command == "reflect":
-        if not args.text:
+        if not args.text or not args.text.strip():
             raise SystemExit("Reflect requires a prompt.")
         print(engine.reflect(args.text))
         return

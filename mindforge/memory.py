@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import math
+import os
 from datetime import datetime, timezone
 from pathlib import Path
+import tempfile
 from typing import Any
 
 
@@ -25,7 +28,16 @@ class MemoryStore:
             return []
 
     def _write(self, data: list[dict[str, Any]]) -> None:
-        self.path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        payload = json.dumps(data, indent=2)
+        fd, tmp_name = tempfile.mkstemp(dir=self.path.parent, prefix=f".{self.path.name}.", suffix=".tmp")
+        tmp_path = Path(tmp_name)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                handle.write(payload)
+            os.replace(tmp_path, self.path)
+        except BaseException:
+            tmp_path.unlink(missing_ok=True)
+            raise
 
     def add(
         self,
@@ -40,26 +52,38 @@ class MemoryStore:
         if not text or not text.strip():
             raise ValueError("Memory text cannot be empty.")
 
+        try:
+            parsed_importance = float(importance)
+        except (TypeError, ValueError) as error:
+            raise ValueError("Memory importance must be a finite number.") from error
+        if not math.isfinite(parsed_importance):
+            raise ValueError("Memory importance must be a finite number.")
+
         normalized = text.strip()
+        records = self._read()
         record = {
-            "id": f"mem-{len(self._read()) + 1}",
+            "id": f"mem-{len(records) + 1}",
             "title": title or normalized[:48] or "untitled memory",
             "type": memory_type,
             "text": normalized,
             "tags": [tag.strip().lower() for tag in (tags or []) if tag and tag.strip()],
             "source": source,
-            "importance": max(0.1, min(5.0, float(importance))),
+            "importance": max(0.1, min(5.0, parsed_importance)),
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
-        records = self._read()
         records.append(record)
         self._write(records)
         return record
 
     def search(self, query: str, *, memory_type: str | None = None, limit: int = 5) -> list[dict[str, Any]]:
+        if limit <= 0:
+            return []
         q = query.lower().strip()
         if not q:
-            return self.recent(limit=limit)
+            records = self._read()
+            if memory_type:
+                records = [record for record in records if record.get("type") == memory_type]
+            return list(reversed(records))[:limit]
 
         ranked: list[tuple[float, dict[str, Any]]] = []
         for record in self._read():
@@ -85,6 +109,8 @@ class MemoryStore:
         return [record for _, record in ranked[:limit]]
 
     def recent(self, *, limit: int = 5) -> list[dict[str, Any]]:
+        if limit <= 0:
+            return []
         records = self._read()
         return list(reversed(records))[:limit]
 
