@@ -236,6 +236,12 @@ AI is a research amplifier, not an oracle. A scientific solution is not establis
 
 **Measurable outcome:** Predictions about neural activity, behavior, disorders, or anesthesia that distinguish among competing theories.
 
+**AI role:** Compare theories against prospective neural and behavioral predictions, identify conflicting observations, and search for experimental designs that increase discriminative power.
+
+**Scientific constraint:** Fluent behavior, self-reports, anthropomorphic design, or benchmark performance are not, by themselves, evidence of subjective experience. Separate claims about model capability, behavioral mimicry, functional integration, and phenomenal consciousness, and require converging evidence across levels.
+
+**Measurable validation program:** Pre-register competing theory predictions; test them on human subjects, controlled lesions or perturbations, and comparative neural data; publish negative and null results; and distinguish statistical evidence from claims of conscious experience.
+
 ### 4.11 Artificial life and synthetic organisms
 
 **Timeframe:** Near-term safety and design work.  **Goal:** Create predictable biological parts and organisms for medicines, materials, agriculture, and environmental cleanup.
