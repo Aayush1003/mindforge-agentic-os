@@ -166,18 +166,18 @@ class MindForge:
     def _next_actions(self, question: str) -> str:
         lowered = question.lower()
         actions: list[str] = [
-            "1. Capture the goal as a durable memory",
-            "2. Extract the central constraints and assumptions",
-            "3. Turn the result into a concrete next move",
+            "Capture the goal as a durable memory",
+            "Extract the central constraints and assumptions",
+            "Turn the result into a concrete next move",
         ]
 
         if any(word in lowered for word in ["project", "system", "build", "design"]):
-            actions.insert(0, "1. Define the minimum viable architecture and clarify the memory layer")
+            actions.insert(0, "Define the minimum viable architecture and clarify the memory layer")
         if any(word in lowered for word in ["research", "study", "analysis"]):
-            actions.insert(0, "1. Gather the most relevant evidence and identify the dominant pattern")
+            actions.insert(0, "Gather the most relevant evidence and identify the dominant pattern")
         if any(word in lowered for word in ["code", "python", "software", "app"]):
-            actions.insert(0, "1. Prototyping in small, testable components before scaling the system")
-        return "\n".join(actions)
+            actions.insert(0, "Prototype in small, testable components before scaling the system")
+        return "\n".join(f"{index}. {action}" for index, action in enumerate(actions, start=1))
 
     def _build_plan(self, objective: str) -> list[dict[str, str]]:
         lower = objective.lower()
