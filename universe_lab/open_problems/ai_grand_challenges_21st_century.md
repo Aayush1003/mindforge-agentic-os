@@ -641,3 +641,67 @@ A claim should include:
 - A statement of what remains unknown.
 
 No major scientific result should be described as solved solely because an AI generates a plausible answer. AI can accelerate discovery and reduce human error; it cannot replace measurement, verification, or collective scientific judgment.
+
+## 16. Selected AI companies by country and problem area
+
+This section maps selected AI companies to the problems they publicly work on and summarizes their approaches. It is an illustrative snapshot, not an exhaustive directory: company portfolios change, and many companies work across multiple problem groups. “How they solve it” describes their products and technical approaches, not proof that the underlying societal or scientific problem has been solved.
+
+### Problem groups
+
+- **General-purpose models:** Foundation models for language, reasoning, coding, and media tasks.
+- **AI infrastructure:** Chips, cloud platforms, and computing systems used to train or run AI.
+- **Science, health, and agriculture:** AI used in research, clinical workflows, diagnostics, and farming.
+- **Business automation:** AI assistants and agents for workplace tasks, software, and customer interactions.
+- **Robotics and autonomy:** AI systems that perceive their environment and act through machines or vehicles.
+
+### United States
+
+| Company | Problem group | Problem addressed and approach |
+|---|---|---|
+| OpenAI | General-purpose models; safety | Develops foundation models and products for language, reasoning, coding, and multimodal tasks, alongside research on safe deployment. |
+| Anthropic | General-purpose models; safety | Develops Claude models and research methods intended to make AI systems useful, reliable, and safer to deploy. |
+| Google DeepMind | General-purpose models; science | Develops AI models and research systems for broad tasks and scientific applications. |
+| Meta | General-purpose models | Develops AI models and assistants, including Llama, for use in its products and by external developers. |
+| Microsoft | Infrastructure; business automation | Provides cloud AI services and integrates assistants into workplace software and developer tools. |
+| NVIDIA | AI infrastructure | Designs GPUs, networking, and software used to train and run AI systems. |
+| xAI | General-purpose models | Develops Grok models and products, including integration with the X platform. |
+| Scale AI | Data and evaluation | Provides data preparation, labeling, and evaluation services for organizations developing AI systems. |
+| Waymo | Robotics and autonomy | Uses perception, mapping, and planning systems to operate autonomous ride-hailing vehicles. |
+| Insilico Medicine | Science and healthcare | Applies AI to identify drug targets and help design candidate medicines. |
+
+### China
+
+| Company | Problem group | Problem addressed and approach |
+|---|---|---|
+| DeepSeek | General-purpose models | Develops language and reasoning models, with an emphasis on capability and compute efficiency. |
+| Alibaba (Qwen) | General-purpose models; infrastructure | Develops the Qwen model family and provides cloud services for developers and businesses. |
+| Baidu | General-purpose models; autonomy | Develops ERNIE models and applies AI across search, cloud services, and autonomous driving. |
+| ByteDance | General-purpose models; media generation | Develops AI assistants and models for language and media tasks, including applications in its content platforms. |
+| Tencent | General-purpose models; media generation | Builds Hunyuan models and AI tools for business, communication, and media applications. |
+| Moonshot AI | General-purpose models | Builds the Kimi assistant and models for language and long-context tasks. |
+| Zhipu AI (Z.ai) | General-purpose models | Develops the GLM model family and related AI products for users and developers. |
+| MiniMax | General-purpose models; media generation | Builds language, speech, and media-generation products. |
+| iFlytek | Speech and language AI | Develops speech recognition, speech generation, translation, and education-related AI products. |
+| Unitree Robotics | Robotics | Builds quadruped and humanoid robots that use sensing and AI to navigate and perform physical tasks. |
+
+### India
+
+| Company | Problem group | Problem addressed and approach |
+|---|---|---|
+| Sarvam AI | Indian-language models | Builds foundation models and services for Indian languages, including speech, translation, and document applications. |
+| Krutrim | Foundation models; Indian-language AI | Develops AI models and products aimed at Indian users and language needs. |
+| Gnani.ai | Speech and conversational AI | Builds speech recognition and voice AI systems for customer service and business interactions. |
+| Yellow.ai | Business automation | Provides conversational agents for customer and employee support across digital channels. |
+| Qure.ai | Healthcare | Applies AI to medical imaging to support scan review and case prioritization. |
+| Niramai | Healthcare | Develops AI-assisted breast cancer screening using thermal imaging. |
+| Cropin | Agriculture | Uses AI, satellite imagery, and farm data for crop monitoring and agricultural decisions. |
+| Fractal Analytics | Business analytics | Builds AI and analytics systems to help organizations make decisions from operational and customer data. |
+| Uniphore | Business automation | Develops AI tools for customer interactions, contact centers, and enterprise workflows. |
+| E2E Networks | AI infrastructure | Provides cloud and GPU computing used to develop and run AI applications. |
+
+### Reading the catalog
+
+- These examples are not a ranking, endorsement, or exhaustive census of AI companies.
+- A company can appear to address several problem groups; the table lists its most visible focus areas.
+- Product descriptions summarize publicly described work. They should not be read as evidence that a company has solved the wider problem.
+- For a maintained catalog, review company products and sources periodically and record the review date.
